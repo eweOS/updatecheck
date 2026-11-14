@@ -124,6 +124,11 @@ pkgs["adwaita-icon-theme"] = {
 
 batchPkgs("adwaita-icon-theme", { "adwaita-cursors" });
 
+pkgs["alacritty"] = {
+	gitrepo	= "https://github.com/alacritty/alacritty.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["adw-gtk-theme"] = {
 	url	= "https://github.com/lassekongo83/adw-gtk3/tags",
 	regex	= vPrefixedTarGz,
@@ -459,6 +464,16 @@ pkgs["busybox"] = {
 	regex	= "busybox-(%d+%.%d+%.%d+).tar.bz2",
 };
 
+pkgs["c3c"] = {
+	gitrepo	= "https://github.com/c3lang/c3c.git",
+	regex	= vPrefixedTag,
+};
+
+pkgs["c3fmt"] = {
+	gitrepo	= "https://github.com/lmichaudel/c3fmt.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["c-ares"] = {
 	url	= "https://github.com/c-ares/c-ares/tags",
 	regex	= "v(%d+%.%d+%.%d+).tar.gz",
@@ -534,6 +549,13 @@ pkgs["catatonit"] = {
 	regex	= vPrefixedTag,
 };
 
+pkgs["catch2"] = {
+	gitrepo	= "https://github.com/catchorg/Catch2.git",
+	regex	= vPrefixedTag,
+};
+
+batchPkgs("catch2", "catch2-doc");
+
 pkgs["catdoc"] = {
 	url	= "http://ftp.wagner.pp.ru/pub/catdoc/",
 	regex	= "catdoc-(%d+%.[%.%d]+).tar.gz",
@@ -600,6 +622,11 @@ pkgs["cjson"] = {
 pkgs["clipper2"] = {
 	gitrepo	= "https://github.com/AngusJohnson/Clipper2.git",
 	regex	= "tags/Clipper2_([%d%.]+)$",
+};
+
+pkgs["cloc"] = {
+	gitrepo	= "https://github.com/AlDanial/cloc.git",
+	regex	= vPrefixedTag,
 };
 
 pkgs["cmake"] = {
@@ -817,6 +844,12 @@ pkgs["dmidecode"] = {
 	regex	= "dmidecode-(%d+%.%d+).tar.xz",
 };
 
+-- DocBook 5 uses a different schema; this package contains the 4.x DTDs.
+pkgs["docbook-xml"] = {
+	url	= "https://archive.docbook.org/xml/",
+	regex	= "href=\"(4%.[%d%.]+)\"",
+};
+
 pkgs["docbook-xsl"] = {
 	gitrepo	= "https://github.com/docbook/xslt10-stylesheets.git",
 	regex	= "tags/release/([%d%.]+)$",
@@ -975,6 +1008,11 @@ pkgs["expect"] = {
 	regex	= "/(%d+%.[%.%d]+)/",
 };
 
+pkgs["f2fs-tools"] = {
+	gitrepo	= "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["fakeroot"] = {
 	url	= "http://ftp.debian.org/debian/pool/main/f/fakeroot/",
 	regex	= "fakeroot_([.%d]+).orig.tar.gz",
@@ -1047,9 +1085,19 @@ pkgs["fcitx5-qt"] = {
 	regex	= "/(5%.%d+%.%d+).tar.gz",
 };
 
+pkgs["fcitx5-rime"] = {
+	gitrepo	= "https://github.com/fcitx/fcitx5-rime.git",
+	regex	= numericTag,
+};
+
 pkgs["fd"] = {
 	url	= "https://github.com/sharkdp/fd/tags",
 	regex	= vPrefixedTarGz,
+};
+
+pkgs["fdk-aac"] = {
+	gitrepo	= "https://git.code.sf.net/p/opencore-amr/fdk-aac",
+	regex	= vPrefixedTag,
 };
 
 pkgs["featherpad"] = {
@@ -1178,9 +1226,19 @@ pkgs["fribidi"] = {
 	regex	= "v([.%d]+).tar.gz",
 };
 
+pkgs["frzscr"] = {
+	gitrepo	= "https://github.com/heather7283/frzscr.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["fswatch"] = {
 	url	= "https://github.com/emcrisostomo/fswatch/tags",
 	regex	= tarGz,
+};
+
+pkgs["fuse"] = {
+	gitrepo	= "https://github.com/libfuse/libfuse.git",
+	regex	= namedTag("fuse"),
 };
 
 pkgs["fuse3"] = {
@@ -1415,6 +1473,13 @@ pkgs["glu"] = {
 	regex	= "glu-(%d+%.%d+%.%d+).tar.gz",
 };
 
+pkgs["glycin"] = {
+	gitrepo	= "https://gitlab.gnome.org/GNOME/glycin.git",
+	regex	= numericTag,
+};
+
+batchPkgs("glycin", "glycin-gtk4");
+
 pkgs["gmp"] = {
 	url	= "https://gmplib.org/download/gmp/",
 	regex	= "(%d+%.%d+%.%d+).tar.gz",
@@ -1507,6 +1572,11 @@ pkgs["gperf"] = {
 pkgs["gpgme"] = {
 	url	= "https://www.gnupg.org/ftp/gcrypt/gpgme/",
 	regex	= "gpgme-(%d+%.%d+%.%d+).tar.bz2",
+};
+
+pkgs["gpgmepp"] = {
+	url	= "https://gnupg.org/ftp/gcrypt/gpgmepp/",
+	regex	= namedTarXz("gpgmepp"),
 };
 
 pkgs["graphene"] = {
@@ -1636,6 +1706,12 @@ pkgs["gtklock"] = {
 	regex	= "v(%d+%.%d+%.%d+).tar.gz",
 };
 
+pkgs["gtksourceview4"] = {
+	gitrepo	= "https://gitlab.gnome.org/GNOME/gtksourceview.git",
+	regex	= "tags/(4%.[%d%.]+)$",
+	filter	= cAnd(gnomeStable, ignoreHighVersions),
+};
+
 pkgs["gtksourceview5"] = {
 	url	= "https://gitlab.gnome.org/GNOME/gtksourceview/-/tags",
 	regex	= "(%d+%.%d+%.%d+).tar.gz",
@@ -1654,6 +1730,11 @@ pkgs["gvfs"] = {
 };
 
 batchPkgs("gvfs", "gvfs-nfs");
+
+pkgs["gweather-locations"] = {
+	gitrepo	= "https://gitlab.gnome.org/GNOME/gweather-locations.git",
+	regex	= numericTag,
+};
 
 pkgs["happy"] = {
 	url	= "https://github.com/haskell/happy/tags",
@@ -1742,6 +1823,11 @@ pkgs["hyfetch"] = {
 
 batchPkgs("hyfetch", "neowofetch");
 
+pkgs["hyphen"] = {
+	gitrepo	= "https://github.com/hunspell/hyphen.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["hyprcursor"] = {
 	url	= "https://github.com/hyprwm/hyprcursor/tags",
 	regex	= "v(%d+%.%d+%.%d+).tar.gz",
@@ -1802,6 +1888,11 @@ pkgs["idump"] = {
 	regex	= vPrefixedTarGz,
 };
 
+pkgs["iftop"] = {
+	url	= "http://www.ex-parrot.com/~pdw/iftop/",
+	regex	= "iftop-(%d+%.%d+[%w%.]*)%.tar%.gz",
+};
+
 pkgs["ifupdown-ng"] = {
 	url	= "https://github.com/ifupdown-ng/ifupdown-ng/tags",
 	regex	= "ifupdown-ng-(%d+%.%d+%.%d+).tar.gz",
@@ -1843,6 +1934,11 @@ pkgs["intel-media-driver"] = {
 	regex	= namedTarGz("intel-media"),
 };
 
+pkgs["intel-ucode"] = {
+	gitrepo	= "https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files.git",
+	regex	= namedTag("microcode"),
+};
+
 pkgs["intltool"] = {
 	url	= "https://launchpad.net/intltool",
 	regex	= "intltool-(%d+%.%d+%.%d+).tar.gz",
@@ -1863,10 +1959,20 @@ pkgs["itstool"] = {
 	regex	= "(%d+%.%d+%.%d+).tar.gz",
 };
 
+pkgs["iucode-tool"] = {
+	gitrepo	= "https://gitlab.com/iucode-tool/iucode-tool.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["iverilog"] = {
 	gitrepo	= "https://github.com/steveicarus/iverilog.git",
 	regex	= "tags/v([%d_]+)$",
 	postMatch = replacer('_', '.'),
+};
+
+pkgs["iw"] = {
+	gitrepo	= "https://git.kernel.org/pub/scm/linux/kernel/git/jberg/iw.git",
+	regex	= vPrefixedTag,
 };
 
 pkgs["jansson"] = {
@@ -1984,6 +2090,11 @@ pkgs["labwc"] = {
 	regex	= tarGz,
 };
 
+pkgs["lact"] = {
+	gitrepo	= "https://github.com/ilya-zlobintsev/LACT.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["ladspa"] = {
 	url	= "http://www.ladspa.org/download/index.html",
 	regex	= "ladspa_sdk_([%d%.]+).tgz",
@@ -2003,6 +2114,11 @@ batchPkgs("lapack", {
 	"blas", "cblas", "lapacke", "blas64", "cblas64", "lapack64",
 	"lapacke64"
 });
+
+pkgs["lapce"] = {
+	gitrepo	= "https://github.com/lapce/lapce.git",
+	regex	= vPrefixedTag,
+};
 
 pkgs["lazygit"] = {
 	url	= "https://github.com/jesseduffield/lazygit/tags",
@@ -2025,6 +2141,13 @@ pkgs["lensfun"] = {
 	-- 0.3.95? What???
 	filter	= function(v) return not v[3] or tonumber(v[3]) < 90; end,
 };
+
+pkgs["leveldb"] = {
+	gitrepo	= "https://github.com/google/leveldb.git",
+	regex	= numericTag,
+};
+
+batchPkgs("leveldb", "leveldb-doc");
 
 pkgs["lib3mf"] = {
 	gitrepo	= "https://github.com/3MFConsortium/lib3mf.git",
@@ -2127,6 +2250,13 @@ pkgs["libcap"] = {
 	url	= "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/",
 	regex	= "(%d+%.%d+).tar.gz",
 };
+
+pkgs["libcap-ng"] = {
+	gitrepo	= "https://github.com/stevegrubb/libcap-ng.git",
+	regex	= vPrefixedTag,
+};
+
+batchPkgs("libcap-ng", "python-libcap-ng");
 
 pkgs["libcdio"] = {
 	url	= "https://ftp.gnu.org/gnu/libcdio/",
@@ -2286,6 +2416,11 @@ batchPkgs("libfm", { "libfm-extra", "libfm-gtk3" });
 
 pkgs["libfm-qt"] = {
 	gitrepo	= "https://github.com/lxqt/libfm-qt.git",
+	regex	= numericTag,
+};
+
+pkgs["libfreeaptx"] = {
+	gitrepo	= "https://github.com/regularhunter/libfreeaptx.git",
 	regex	= numericTag,
 };
 
@@ -2515,6 +2650,11 @@ pkgs["libndp"] = {
 	regex	= vPrefixedTarGz,
 };
 
+pkgs["libnetfilter_conntrack"] = {
+	gitrepo	= "https://git.netfilter.org/libnetfilter_conntrack",
+	regex	= namedTag("libnetfilter_conntrack"),
+};
+
 pkgs["libnewt"] = {
 	url	= "https://releases.pagure.org/newt/releases",
 	regex	= "r([%d]+-[%d]+-[%d]+)",
@@ -2690,6 +2830,13 @@ pkgs["librevenge"] = {
 	url	= "https://sourceforge.net/projects/libwpd/files/librevenge/",
 	regex	= "librevenge-(%d+%.%d+%.%d+)/",
 };
+
+pkgs["librime"] = {
+	gitrepo	= "https://github.com/rime/librime.git",
+	regex	= numericTag,
+};
+
+batchPkgs("librime", "librime-doc");
 
 pkgs["librsvg"] = {
 	url	= "https://gitlab.gnome.org/GNOME/librsvg/-/tags",
@@ -3072,6 +3219,11 @@ batchPkgs("linux-firmware", {
 	"linux-firmware-whence"
 	});
 
+pkgs["llhttp"] = {
+	gitrepo	= "https://github.com/nodejs/llhttp.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["llvm"] = {
 	url	= "https://github.com/llvm/llvm-project/tags",
 	regex	= "llvmorg-([.%d]+).tar.gz",
@@ -3103,6 +3255,13 @@ pkgs["lua51-bitop"] = {
 	regex	= namedTarGz("LuaBitOp"),
 };
 
+pkgs["lua51-cffi"] = {
+	gitrepo	= "https://github.com/q66/cffi-lua.git",
+	regex	= vPrefixedTag,
+};
+
+batchPkgs("lua51-cffi", { "lua54-cffi", "lua55-cffi" });
+
 pkgs["lua51-compat53"] = {
 	gitrepo	= "https://github.com/lunarmodules/lua-compat-5.3.git",
 	regex	= vPrefixedTag,
@@ -3113,21 +3272,21 @@ pkgs["lua51-curl"] = {
 	regex	= vPrefixedTarGz,
 };
 
-batchPkgs("lua51-curl", "lua54-curl");
+batchPkgs("lua51-curl", { "lua54-curl", "lua55-curl" });
 
 pkgs["lua51-cjson"] = {
 	url	= "https://github.com/openresty/lua-cjson/tags",
 	regex	= "/(%d+%.%d+%.%d+%.%d+).tar.gz",
 };
 
-batchPkgs("lua51-cjson", "lua54-cjson");
+batchPkgs("lua51-cjson", { "lua54-cjson", "lua55-cjson" });
 
 pkgs["lua51-lpeg"] = {
 	url	= "http://www.inf.puc-rio.br/~roberto/lpeg",
 	regex	= "lpeg-(%d+%.%d+%.%d+).tar.gz",
 };
 
-batchPkgs("lua51-lpeg", "lua54-lpeg");
+batchPkgs("lua51-lpeg", { "lua54-lpeg", "lua55-lpeg" });
 
 pkgs["lua51-luv"] = {
 	url	= "https://github.com/luvit/luv/tags",
@@ -3138,6 +3297,7 @@ pkgs["lua51-luv"] = {
 batchPkgs("lua51-luv", {
 	"libluv",
 	"lua54-luv",
+	"lua55-luv",
 });
 
 pkgs["lua51-lyaml"] = {
@@ -3145,14 +3305,14 @@ pkgs["lua51-lyaml"] = {
 	regex	= vPrefixedTag,
 };
 
-batchPkgs("lua51-lyaml", "lua54-lyaml");
+batchPkgs("lua51-lyaml", { "lua54-lyaml", "lua55-lyaml" });
 
 pkgs["lua51-mpack"] = {
 	url	= "https://github.com/libmpack/libmpack-lua/tags",
 	regex	= tarGz,
 };
 
-batchPkgs("lua51-mpack", "lua54-mpack");
+batchPkgs("lua51-mpack", { "lua54-mpack", "lua55-mpack" });
 
 pkgs["lua54"] = {
 	url	= "https://www.lua.org/ftp/",
@@ -3164,12 +3324,27 @@ pkgs["lua54-lmerge"] = {
 	regex	= "v(%d+%.%d+%.%d+).tar.gz",
 };
 
+pkgs["lua54-posix"] = {
+	gitrepo	= "https://github.com/luaposix/luaposix.git",
+	regex	= vPrefixedTag,
+};
+
+batchPkgs("lua54-posix", "lua55-posix");
+
+pkgs["lua55"] = {
+	gitrepo	= "https://github.com/lua/lua.git",
+	regex	= vPrefixedTag,
+	filter	= function(v)
+		return v[1] == "5" and v[2] == "5";
+	end,
+};
+
 pkgs["luarocks54"] = {
 	url	= "https://luarocks.github.io/luarocks/releases/",
 	regex	= "luarocks-(%d+%.%d+%.%d+).tar.gz",
 };
 
-batchPkgs("luarocks54", "luarocks51");
+batchPkgs("luarocks54", { "luarocks51", "luarocks55" });
 
 pkgs["luajit"] = {
 	gitrepo	= "https://github.com/OpenResty/luajit2.git",
@@ -3226,6 +3401,11 @@ pkgs["mandoc"] = {
 
 batchPkgs("mandoc", { "mandoc-apropos", "mandoc-soelim" });
 
+pkgs["manifold"] = {
+	gitrepo	= "https://github.com/elalish/manifold.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["maturin"] = {
 	gitrepo	= "https://github.com/PyO3/maturin.git",
 	regex	= vPrefixedTag,
@@ -3267,7 +3447,8 @@ pkgs["mesa"] = {
 
 batchPkgs("mesa", {
 	"opencl-mesa", "vulkan-dzn", "vulkan-gfxstream", "vulkan-intel",
-	"vulkan-mesa-layers", "vulkan-radeon", "vulkan-swrast", "vulkan-virtio",
+	"vulkan-mesa-layers", "vulkan-nouveau", "vulkan-radeon", "vulkan-swrast",
+	"vulkan-virtio",
 });
 
 pkgs["mesa-demos"] = {
@@ -3454,6 +3635,17 @@ pkgs["mousepad"] = {
 	regex	= namedTarGz("mousepad-mousepad"),
 };
 
+pkgs["movit"] = {
+	url	= "https://movit.sesse.net/",
+	regex	= namedTarGz("movit"),
+};
+
+-- SpiderMonkey is built from Firefox ESR sources.
+pkgs["mozjs"] = {
+	url	= "https://archive.mozilla.org/pub/firefox/releases/",
+	regex	= "/([%d%.]+)esr/",
+};
+
 pkgs["mpc"] = {
 	url	= "https://www.musicpd.org/download/mpc/0/",
 	regex	= "mpc-(%d+%.%d+).tar",
@@ -3546,6 +3738,11 @@ pkgs["musl-rpmatch"] = {
 pkgs["mutt"] = {
 	url	= "http://ftp.mutt.org/pub/mutt/",
 	regex	= namedTar("mutt"),
+};
+
+pkgs["mypaint-brushes"] = {
+	gitrepo	= "https://github.com/mypaint/mypaint-brushes.git",
+	regex	= vPrefixedTag,
 };
 
 pkgs["mypaint-brushes1"] = {
@@ -3652,6 +3849,11 @@ pkgs["nginx"] = {
 	filter	= gnomeStable,
 };
 
+pkgs["ngspice"] = {
+	gitrepo	= "https://git.code.sf.net/p/ngspice/ngspice",
+	regex	= namedTag("ngspice"),
+};
+
 pkgs["ninja"] = {
 	url	= "https://github.com/ninja-build/ninja/tags",
 	regex	= "v([.%d]+).tar.gz",
@@ -3675,6 +3877,11 @@ pkgs["nmap"] = {
 pkgs["nmon"] = {
 	url	= "https://sourceforge.net/projects/nmon/files/",
 	regex	= "lmon([%w]+).c",
+};
+
+pkgs["nng"] = {
+	gitrepo	= "https://github.com/nanomsg/nng.git",
+	regex	= vPrefixedTag,
 };
 
 pkgs["node-gyp"] = {
@@ -3738,6 +3945,11 @@ pkgs["numactl"] = {
 
 batchPkgs("numactl", "libnuma");
 
+pkgs["nvme-cli"] = {
+	gitrepo	= "https://github.com/linux-nvme/nvme-cli.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["nvtop"] = {
 	url	= "https://github.com/Syllo/nvtop/tags",
 	regex	= "/(%d+%.%d+%.%d+).tar.gz",
@@ -3788,6 +4000,8 @@ pkgs["opencc"] = {
 	url	= "https://github.com/BYVoid/OpenCC/tags",
 	regex	= "ver.(%d+%.%d+%.%d+).tar.gz",
 };
+
+batchPkgs("opencc", "python-opencc");
 
 pkgs["opencl-headers"] = {
 	url	= "https://github.com/KhronosGroup/OpenCL-Headers/tags",
@@ -3891,10 +4105,22 @@ pkgs["orage"] = {
 	filter	= gnomeStable,
 };
 
+pkgs["orc"] = {
+	gitrepo	= "https://gitlab.freedesktop.org/gstreamer/orc.git",
+	regex	= numericTag,
+};
+
 pkgs["ostree"] = {
 	url	= "https://github.com/ostreedev/ostree/tags",
 	regex	= "v(%d%d%d%d.[%d]+).tar.gz",
 };
+
+pkgs["otf-cousine"] = {
+	gitrepo	= "https://github.com/googlefonts/cousine.git",
+	regex	= vPrefixedTag,
+};
+
+batchPkgs("otf-cousine", "ttf-cousine");
 
 pkgs["otf-urw-base35"] = {
 	gitrepo	= "https://github.com/ArtifexSoftware/urw-base35-fonts.git",
@@ -3907,6 +4133,11 @@ pkgs["p11-kit"] = {
 };
 
 batchPkgs("p11-kit", "libp11-kit");
+
+pkgs["p7zip"] = {
+	gitrepo	= "https://github.com/p7zip-project/p7zip.git",
+	regex	= vPrefixedTag,
+};
 
 pkgs["pacman"] = {
 	url	= "https://gitlab.archlinux.org/pacman/pacman/-/tags",
@@ -4000,12 +4231,22 @@ pkgs["pcmanfm-qt"] = {
 	regex	= numericTag,
 };
 
+pkgs["pcre"] = {
+	url	= "https://sourceforge.net/projects/pcre/rss?path=/pcre",
+	regex	= namedTarGz("pcre"),
+};
+
 pkgs["pcre2"] = {
 	url	= "https://github.com/PhilipHazel/pcre2/tags",
 	regex	= "(%d+%.%d+).tar.gz",
 };
 
 batchPkgs("pcre2", "pcre2-static");
+
+pkgs["pdfio"] = {
+	gitrepo	= "https://github.com/michaelrsweet/pdfio.git",
+	regex	= vPrefixedTag,
+};
 
 pkgs["perl"] = {
 	url	= "https://www.cpan.org/src/",
@@ -4035,6 +4276,16 @@ pkgs["perl-capture-tiny"] = {
 pkgs["perl-class-data-inheritable"] = {
 	url	= "https://cpan.metacpan.org/authors/id/R/RS/RSHERER/",
 	regex	= "Class-Data-Inheritable-(%d+%.%d+).tar.gz",
+};
+
+pkgs["perl-class-inspector"] = {
+	gitrepo	= "https://github.com/plicease/Class-Inspector.git",
+	regex	= vPrefixedTag,
+};
+
+pkgs["perl-class-method-modifiers"] = {
+	gitrepo	= "https://github.com/moose/Class-Method-Modifiers.git",
+	regex	= vPrefixedTag,
 };
 
 pkgs["perl-clone"] = {
@@ -4100,6 +4351,11 @@ pkgs["perl-extutils-helpers"] = {
 pkgs["perl-extutils-installpaths"] = {
 	url	= "https://cpan.metacpan.org/authors/id/L/LE/LEONT/",
 	regex	= "ExtUtils-InstallPaths-(%d+%.%d+).tar.gz",
+};
+
+pkgs["perl-file-sharedir-install"] = {
+	gitrepo	= "https://github.com/Perl-Toolchain-Gang/File-ShareDir-Install.git",
+	regex	= vPrefixedTag,
 };
 
 pkgs["perl-file-slurper"] = {
@@ -4172,14 +4428,39 @@ pkgs["perl-module-build-tiny"] = {
 	regex	= "Module-Build-Tiny-(%d.%d+)</link>",
 };
 
+pkgs["perl-moo"] = {
+	gitrepo	= "https://github.com/moose/Moo.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["perl-net-ssleay"] = {
 	url	= "https://cpan.metacpan.org/authors/id/C/CH/CHRISN/",
 	regex	= namedTar("Net-SSLeay"),
 };
 
+pkgs["perl-parallel-forkmanager"] = {
+	gitrepo	= "https://github.com/dluxhu/perl-parallel-forkmanager.git",
+	regex	= vPrefixedTag,
+};
+
+pkgs["perl-regexp-common"] = {
+	gitrepo	= "https://github.com/Abigail/Regexp--Common.git",
+	regex	= namedTag("release"),
+};
+
+pkgs["perl-role-tiny"] = {
+	gitrepo	= "https://github.com/moose/Role-Tiny.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["perl-socket6"] = {
 	url	= "https://cpan.metacpan.org/authors/id/U/UM/UMEMOTO/",
 	regex	= namedTar("Socket6"),
+};
+
+pkgs["perl-sub-quote"] = {
+	gitrepo	= "https://github.com/moose/Sub-Quote.git",
+	regex	= vPrefixedTag,
 };
 
 pkgs["perl-sub-uplevel"] = {
@@ -4302,7 +4583,7 @@ pkgs["pipewire"] = {
 	regex	= "(%d+%.%d+%.%d+).tar.gz",
 };
 
-batchPkgs("pipewire", { "libpipewire", "gst-plugin-pipewire" });
+batchPkgs("pipewire", { "libpipewire", "gst-plugin-pipewire", "pipewire-docs" });
 
 pkgs["pixman"] = {
 	url	= "https://xorg.freedesktop.org/releases/individual/lib/",
@@ -4327,6 +4608,11 @@ pkgs["plasma-wayland-protocols"] = {
 pkgs["plymouth"] = {
 	url	= "https://www.freedesktop.org/software/plymouth/releases/",
 	regex	= "plymouth-(%d%d%.%d+%.%d+).tar.xz",
+};
+
+pkgs["pnpm"] = {
+	gitrepo	= "https://github.com/pnpm/pnpm.git",
+	regex	= vPrefixedTag,
 };
 
 pkgs["podman"] = {
@@ -4403,6 +4689,11 @@ pkgs["pyalpm"] = {
 	regex	= "(%d+%.%d+%.%d+).tar.gz",
 };
 
+pkgs["pybind11"] = {
+	gitrepo	= "https://github.com/pybind/pybind11.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["pyqt-builder"] = {
 	gitrepo	= "https://github.com/Python-PyQt/PyQt-builder.git",
 	regex	= numericTag,
@@ -4475,6 +4766,11 @@ pkgs["python-beaker"] = {
 pkgs["python-beautifulsoup4"] = {
 	url	= "https://pypi.org/project/beautifulsoup4/",
 	regex	= "beautifulsoup4%s+([%d%.]+)",
+};
+
+pkgs["python-beniget"] = {
+	gitrepo	= "https://github.com/serge-sans-paille/beniget.git",
+	regex	= numericTag,
 };
 
 pkgs["python-boolean.py"] = {
@@ -4623,6 +4919,11 @@ pkgs["python-fs"] = {
 	regex	= vPrefixedTarGz,
 };
 
+pkgs["python-gast"] = {
+	gitrepo	= "https://github.com/serge-sans-paille/gast.git",
+	regex	= numericTag,
+};
+
 pkgs["python-gitdb"] = {
 	url	= "https://github.com/gitpython-developers/gitdb/tags",
 	regex	= tarGz,
@@ -4758,6 +5059,11 @@ pkgs["python-jsonschema-specifications"] = {
 	regex	= vPrefixedTag,
 };
 
+pkgs["python-libevdev"] = {
+	gitrepo	= "https://gitlab.freedesktop.org/libevdev/python-libevdev.git",
+	regex	= numericTag,
+};
+
 pkgs["python-license-expression"] = {
 	url	= "https://github.com/nexB/license-expression/tags",
 	regex	= vPrefixedTarGz,
@@ -4824,6 +5130,11 @@ pkgs["python-packaging"] = {
 	regex	= "/(%d+%.%d+).tar.gz",
 };
 
+pkgs["python-parameterized"] = {
+	gitrepo	= "https://github.com/wolever/parameterized.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["python-pathspec"] = {
 	url	= "https://github.com/cpburnz/python-pathspec/tags",
 	regex	= "v(%d+%.%d+%.%d+).tar.gz",
@@ -4846,6 +5157,11 @@ pkgs["python-pexpect"] = {
 
 pkgs["python-pip"] = {
 	gitrepo	= "https://github.com/pypa/pip.git",
+	regex	= numericTag,
+};
+
+pkgs["python-pivy"] = {
+	gitrepo	= "https://github.com/coin3d/pivy.git",
 	regex	= numericTag,
 };
 
@@ -4922,6 +5238,16 @@ pkgs["python-pyproject-metadata"] = {
 pkgs["python-pyparsing"] = {
 	url	= "https://github.com/pyparsing/pyparsing/tags",
 	regex	= tarGz,
+};
+
+pkgs["python-pyqt6"] = {
+	url	= "https://pypi.org/simple/pyqt6/",
+	regex	= "[Pp]y[Qq]t6-(%d+[%.%d]+)%.tar%.gz",
+};
+
+pkgs["python-pyqt6-sip"] = {
+	url	= "https://pypi.org/simple/pyqt6-sip/",
+	regex	= "[Pp]y[Qq]t6_sip-(%d+[%.%d]+)%.tar%.gz",
 };
 
 pkgs["python-pysocks"] = {
@@ -5026,6 +5352,11 @@ pkgs["python-roman-numerals-py"] = {
 
 pkgs["python-rpds-py"] = {
 	gitrepo	= "https://github.com/crate-py/rpds.git",
+	regex	= vPrefixedTag,
+};
+
+pkgs["python-scikit-build-core"] = {
+	gitrepo	= "https://github.com/scikit-build/scikit-build-core.git",
 	regex	= vPrefixedTag,
 };
 
@@ -5237,6 +5568,11 @@ pkgs["python-urllib3"] = {
 pkgs["python-validate-pyproject"] = {
 	url	= "https://github.com/abravalheri/validate-pyproject/tags",
 	regex	= "v([.%d]+).tar.gz",
+};
+
+pkgs["python-vcs-versioning"] = {
+	gitrepo	= "https://github.com/pypa/setuptools-scm.git",
+	regex	= "tags/vcs-versioning-v([%d%.]+)$",
 };
 
 pkgs["python-wcag-contrast-ratio"] = {
@@ -5486,6 +5822,21 @@ pkgs["ripgrep"] = {
 	regex	= numericTag,
 };
 
+pkgs["river"] = {
+	gitrepo	= "https://codeberg.org/river/river.git",
+	regex	= vPrefixedTag,
+};
+
+pkgs["river-classic"] = {
+	gitrepo	= "https://codeberg.org/river/river-classic.git",
+	regex	= vPrefixedTag,
+};
+
+pkgs["robotfindskitten"] = {
+	gitrepo	= "https://codeberg.org/robotfindskitten/robotfindskitten.git",
+	regex	= numericTag,
+};
+
 pkgs["rollmeow"] = {
 	gitrepo	= "https://github.com/eweOS/rollmeow.git",
 	regex	= vPrefixedTag,
@@ -5539,9 +5890,19 @@ pkgs["sassc"] = {
 	regex	= "/(%d+%.%d+%.%d+).tar.gz",
 };
 
+pkgs["sbc"] = {
+	gitrepo	= "https://git.kernel.org/pub/scm/bluetooth/sbc.git",
+	regex	= numericTag,
+};
+
 pkgs["scdoc"] = {
 	url	= "https://git.sr.ht/~sircmpwn/scdoc/refs",
 	regex	= "refs/(%d+%.%d+%.%d+)",
+};
+
+pkgs["scrcpy"] = {
+	gitrepo	= "https://github.com/Genymobile/scrcpy.git",
+	regex	= vPrefixedTag,
 };
 
 pkgs["sdbus-cpp"] = {
@@ -5771,6 +6132,11 @@ pkgs["squashfs-tools"] = {
 	regex	= "/([.%d]+).tar.gz",
 };
 
+pkgs["steponmine"] = {
+	gitrepo	= "https://github.com/ziyao233/steponmine.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["strace"] = {
 	url	= "https://github.com/strace/strace/tags",
 	regex	= "v(%d+%.%d+).tar.gz",
@@ -5881,6 +6247,12 @@ pkgs["tdb"] = {
 pkgs["telegram-desktop"] = {
 	url	= "https://github.com/telegramdesktop/tdesktop/tags",
 	regex	= "v(%d+%.%d+%.%d+).tar.gz",
+};
+
+pkgs["temu"] = {
+	url	= "https://bellard.org/tinyemu/",
+	regex	= "tinyemu-(%d%d%d%d-%d%d-%d%d)%.tar%.gz",
+	postMatch = replacer('-', '_'),
 };
 
 pkgs["tetris"] = {
@@ -6047,6 +6419,11 @@ pkgs["ttf-inter"] = {
 
 batchPkgs("ttf-inter", "ttf-inter-variable");
 
+pkgs["ttf-liberation"] = {
+	gitrepo	= "https://github.com/liberationfonts/liberation-fonts.git",
+	regex	= numericTag,
+};
+
 pkgs["ttf-nerd-fonts-symbols"] = {
 	gitrepo	= "https://github.com/ryanoasis/nerd-fonts.git",
 	regex	= vPrefixedTag,
@@ -6104,6 +6481,11 @@ pkgs["turnstile"] = {
 	regex	= "v(%d+%.%d+%.%d+).tar.gz",
 };
 
+pkgs["typespeed"] = {
+	url	= "https://typespeed.sourceforge.net/",
+	regex	= namedTarGz("typespeed"),
+};
+
 pkgs["typst"] = {
 	url	= "https://github.com/typst/typst/tags",
 	regex	= vPrefixedTarGz,
@@ -6129,6 +6511,11 @@ batchPkgs("util-linux", "util-linux-libs");
 pkgs["unifdef"] = {
 	url	= "https://dotat.at/prog/unifdef/",
 	regex	= "unifdef-(%d+.%d+).tar.gz",
+};
+
+pkgs["unixodbc"] = {
+	gitrepo	= "https://github.com/lurcher/unixODBC.git",
+	regex	= "tags/v?([%d%.]+)$",
 };
 
 pkgs["utf8cpp"] = {
@@ -6196,6 +6583,11 @@ pkgs["vte-common"] = {
 };
 
 batchPkgs("vte-common", { "vte3", "vte4" });
+
+pkgs["vtk"] = {
+	gitrepo	= "https://gitlab.kitware.com/vtk/vtk.git",
+	regex	= vPrefixedTag,
+};
 
 pkgs["vulkan-headers"] = {
 	url	= "https://github.com/KhronosGroup/Vulkan-Headers/tags",
@@ -6359,6 +6751,16 @@ pkgs["wlr-randr"] = {
 	url	= "https://git.sr.ht/~emersion/wlr-randr/refs",
 	regex	= "v(%d+%.%d+%.%d+).tar.gz",
 };
+
+pkgs["wlroots0.19"] = {
+	gitrepo	= "https://gitlab.freedesktop.org/wlroots/wlroots.git",
+	regex	= numericTag,
+	filter	= function(v)
+		return v[1] == "0" and v[2] == "19";
+	end,
+};
+
+batchPkgs("wlroots0.19", "wlroots0.19-devel");
 
 pkgs["wlroots0.20"] = {
 	gitrepo	= "https://gitlab.freedesktop.org/wlroots/wlroots.git",
@@ -6596,6 +6998,11 @@ pkgs["xmlto"] = {
 	regex	= "<strong>([%d%.]+)</strong>",
 };
 
+pkgs["xsimd"] = {
+	gitrepo	= "https://github.com/xtensor-stack/xsimd.git",
+	regex	= numericTag,
+};
+
 pkgs["xxhash"] = {
 	url	= "https://github.com/Cyan4973/xxHash/tags",
 	regex	= "v(%d+%.%d+%.%d+).tar.gz",
@@ -6641,6 +7048,11 @@ pkgs["yosys-abc"] = {
 	regex	= vPrefixedTag,
 };
 
+pkgs["yq"] = {
+	gitrepo	= "https://github.com/mikefarah/yq.git",
+	regex	= vPrefixedTag,
+};
+
 pkgs["yyjson"] = {
 	gitrepo	= "https://github.com/ibireme/yyjson.git",
 	regex	= numericTag,
@@ -6660,9 +7072,26 @@ pkgs["zenity"] = {
 	filter	= cAnd(gnomeStable, ignoreHighVersions),
 };
 
+pkgs["zint"] = {
+	gitrepo	= "https://github.com/zint/zint.git",
+	regex	= numericTag,
+};
+
+batchPkgs("zint", "zint-qt");
+
+pkgs["zip"] = {
+	url	= "https://infozip.sourceforge.net/Zip.html",
+	regex	= "<h1[^>]*>%s*Zip ([%d%.]+)%s",
+};
+
 pkgs["zita-convolver"] = {
 	url	= "https://kokkinizita.linuxaudio.org/linuxaudio/downloads/index.html",
 	regex	= namedTar("zita-convolver"),
+};
+
+pkgs["zig"] = {
+	gitrepo	= "https://codeberg.org/ziglang/zig.git",
+	regex	= numericTag,
 };
 
 pkgs["zimg"] = {
