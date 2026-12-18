@@ -4169,6 +4169,7 @@ pkgs["pamixer"] = {
 pkgs["pango"] = {
 	url	= "https://gitlab.gnome.org/GNOME/pango/-/tags",
 	regex	= "pango-(1.5[.%d]+).tar.gz",
+	filter	= gnomeStable,
 };
 
 pkgs["pangomm"] = {
@@ -6295,6 +6296,7 @@ pkgs["tftp-hpa"] = {
 pkgs["thunar"] = {
 	url	= "https://gitlab.xfce.org/xfce/thunar/-/tags",
 	regex	= namedTarGz("thunar"),
+	filter	= gnomeStable,
 };
 
 pkgs["thunar-archive-plugin"] = {
@@ -6672,6 +6674,7 @@ pkgs["wdisplays"] = {
 pkgs["webkit2gtk-4.1"] = {
 	url	= "https://webkitgtk.org/releases/",
 	regex	= "webkitgtk-(%d+.%d+.%d+).tar.xz",
+	filter	= gnomeStable,
 };
 
 batchPkgs("webkit2gtk-4.1", {
